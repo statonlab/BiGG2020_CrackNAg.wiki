@@ -3,7 +3,6 @@
 ```ssh username@staton.newton.utk.edu```    
 - create conda environment
 
-```ssh username@staton.newton.utk.edu```   
 ```conda activate qiime2-2020.2```
 
 - check that it works   
