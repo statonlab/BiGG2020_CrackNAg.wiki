@@ -77,3 +77,18 @@ Now you are back to `(base)`.
 
 **Notice!**      
 Everytime you login to the server, you will be in the `(base)` environment, so you need to repeat the [Load qiime2 environment](https://github.com/statonlab/BiGG2020_CrackNAg/wiki/Access-conda-and-qiime2-on-server#load-qiime2-environment) after login.       
+
+### Set tmp directory
+When running qiime2, you get this error:
+```txt
+There was not enough space
+  left on '/tmp' to extract the artifact 'bacteria_paired-end-demux.qza'. (Try
+  setting $TMPDIR to a directory with more space, or increasing the size of
+  '/tmp')
+```
+To fix it, we can set the `$TMPDIR` to another directory with more spaces, instead of using the default '/tmp'. Run this command: 
+```bash
+export TMPDIR="/staton/tmp"
+echo $TMPDIR
+```
+Now, we get `/staton/tmp`, means qiime will use `/staton/tmp` as the tmp directory. We want to do this everytime after logging into the server. 
