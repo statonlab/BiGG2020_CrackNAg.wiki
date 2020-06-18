@@ -78,7 +78,7 @@ Now you are back to `(base)`.
 **Notice!**      
 Everytime you login to the server, you will be in the `(base)` environment, so you need to repeat the [Load qiime2 environment](https://github.com/statonlab/BiGG2020_CrackNAg/wiki/Access-conda-and-qiime2-on-server#load-qiime2-environment) after login.       
 
-### Set tmp directory
+## Set tmp directory
 When running qiime2, you get this error:
 ```txt
 There was not enough space
