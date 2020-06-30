@@ -30,7 +30,7 @@ qiime tools export \
 biom convert \
 -i collapse.frequency/feature-table.biom \
 -o collapse.frequency/collapse.frequency.table.txt \
---header-key taxonomy --to-tsv
+--to-tsv
 ```
 Modify the `collapse.frequency.table.txt` to match the format like this:
 ```txt
