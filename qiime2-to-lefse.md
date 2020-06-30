@@ -9,7 +9,7 @@ Collapse files to level 4. (I think you can choose the proper taxa level you lik
 conda activate qiime2-2020.2
 
 qiime taxa collapse \
---i-table table.qza \
+--i-table table-no-mitochondria-no-chloroplast.qza \
 --o-collapsed-table collapse.table.qza \
 --p-level 4 \
 --i-taxonomy taxonomy.qza
