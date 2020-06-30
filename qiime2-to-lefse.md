@@ -61,7 +61,7 @@ Now, you see `(lefse)` before your username, it means you are in the lefse envir
 Use the last step table to run the formatting command, which will generate the input data for next step. You can put the analysis into a new directory (it is totally up to you).
 ```bash
 mkdir lefse # a new directory to store the lefse analysis
-format_input.py collapse.frequency.table.with.meta.txt lefse/collapse.frequency.table.with.meta.in -c 1 -s 2 -o 1000000
+format_input.py collapse.frequency.table.with.meta.txt lefse/collapse.frequency.table.with.meta.in -c 1 -s 2 -u 3 -o 1000000
 ```
 `-c [1..n_feats]` - set which feature use as class (default 1).     
 `-s [1..n_feats]` - set which feature use as subclass (default -1 meaning no subclass)
