@@ -10,7 +10,7 @@ qiime feature-table filter-samples \
   --i-table table-no-mitochondria-no-chloroplast.qza \
   --m-metadata-file sample-metadata.tsv \
   --p-where "[Soil_type] IN ('Soil', 'TN', 'WA')" \
-  --o-filtered-table skin-filtered-table.qza
+  --o-filtered-table filtered-table-no-blank.qza
 ```
 
 ## prepare qiime2 files for lefse
