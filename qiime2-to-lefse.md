@@ -69,7 +69,7 @@ format_input.py collapse.frequency.table.with.meta.txt lefse/collapse.frequency.
 `-u [1..n_feats]` - set which feature use as subject (default -1 meaning no subject)
 Run the lefse analysis
 ```bash
-run_lefse.py lefse/collapse.frequency.table.with.meta.in lefse/collapse.frequency.table.with.meta.res -b 200
+run_lefse.py lefse/collapse.frequency.table.with.meta.in lefse/collapse.frequency.table.with.meta.res -b 200 -l 4
 ```
 `-b 200`: set the number of bootstrap iteration for LDA. This is from Fang's note.      
 It generates a result file called `collapse.frequency.table.with.meta.res` in the lefse directory.
