@@ -3,6 +3,15 @@ LEfSe (Linear discriminant analysis Effect Size) determines the features (organi
 The lefse package is installed in the conda environment on the server. The tutorial to run the program is https://bitbucket.org/biobakery/biobakery/wiki/lefse#rst-header-id5. 
 
 First of all, we need to generate the input file for LEfSe, using [this tutorial](https://forum.qiime2.org/t/lefse-after-qiime2/4496/8)
+## Removing the Blanks
+Remove blanks from the table-no-mitochondria-no-chloroplast.qza.
+```bash
+qiime feature-table filter-samples \
+  --i-table table-no-mitochondria-no-chloroplast.qza \
+  --m-metadata-file sample-metadata.tsv \
+  --p-where "[Soil_type] IN ('Soil', 'TN', 'WA')" \
+  --o-filtered-table skin-filtered-table.qza
+
 ## prepare qiime2 files for lefse
 Collapse files to level 4. (I think you can choose the proper taxa level you like)
 ```bash
