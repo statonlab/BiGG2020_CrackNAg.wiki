@@ -54,6 +54,8 @@ Now, if you look at your `collapse.frequency.table.with.meta.txt`, it should be 
 ## Removing the Blanks
 Remove blanks from the table-no-mitochondria-no-chloroplast.qza. Repeating earlier steps with the new tables.
 ```bash
+conda activate qiime2-2020.2
+
 qiime feature-table filter-samples \
   --i-table table-no-mitochondria-no-chloroplast.qza \
   --m-metadata-file sample-metadata.tsv \
