@@ -11,6 +11,7 @@ qiime feature-table filter-samples \
   --m-metadata-file sample-metadata.tsv \
   --p-where "[Soil_type] IN ('Soil', 'TN', 'WA')" \
   --o-filtered-table skin-filtered-table.qza
+```
 
 ## prepare qiime2 files for lefse
 Collapse files to level 4. (I think you can choose the proper taxa level you like)
