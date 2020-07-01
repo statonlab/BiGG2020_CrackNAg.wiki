@@ -3,16 +3,6 @@ LEfSe (Linear discriminant analysis Effect Size) determines the features (organi
 The lefse package is installed in the conda environment on the server. The tutorial to run the program is https://bitbucket.org/biobakery/biobakery/wiki/lefse#rst-header-id5. 
 
 First of all, we need to generate the input file for LEfSe, using [this tutorial](https://forum.qiime2.org/t/lefse-after-qiime2/4496/8)
-## Removing the Blanks
-Remove blanks from the table-no-mitochondria-no-chloroplast.qza.
-```bash
-qiime feature-table filter-samples \
-  --i-table table-no-mitochondria-no-chloroplast.qza \
-  --m-metadata-file sample-metadata.tsv \
-  --p-where "[Soil_type] IN ('Soil', 'TN', 'WA')" \
-  --o-filtered-table filtered-table-no-blank.qza
-```
-
 ## prepare qiime2 files for lefse
 Collapse files to level 4. (I think you can choose the proper taxa level you like)
 ```bash
@@ -60,6 +50,36 @@ cat meta.txt collapse.frequency.table.txt > collapse.frequency.table.with.meta.t
 ```
 
 Now, if you look at your `collapse.frequency.table.with.meta.txt`, it should be the same format as the above table. 
+
+## Removing the Blanks
+Remove blanks from the table-no-mitochondria-no-chloroplast.qza. Repeating earlier steps with the new tables.
+```bash
+qiime feature-table filter-samples \
+  --i-table table-no-mitochondria-no-chloroplast.qza \
+  --m-metadata-file sample-metadata.tsv \
+  --p-where "[Compartment] IN ('Leaf', 'Root')" \
+  --o-filtered-table filtered-table-no-blank-no-control.qza
+
+qiime taxa collapse \
+  --i-table filtered-table-no-blank-no-control.qza \
+  --o-collapsed-table collapse.table.noBlank.noControl.qza \
+  --p-level 4 \
+  --i-taxonomy taxonomy.qza
+
+qiime feature-table relative-frequency \
+  --i-table collapse.table.noBlank.noControl.qza \
+  --o-relative-frequency-table collapse.frequency.table.noBlank.noControl.qza
+
+# Export to biom
+qiime tools export \
+--input-path collapse.frequency.table.noBlank.noControl.qza \
+--output-path collapse.frequency.noBlank.noControl/
+# convert biom to tsv
+biom convert \
+-i collapse.frequency.noBlank.noControl/feature-table.biom \
+-o collapse.frequency.noBlank.noControl/collapse.frequency.table.txt \
+--to-tsv
+```
 
 ## Run lefse 
 To load the LEfSe package, I've installed it in a lefse conda environment, so run
