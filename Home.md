@@ -5,3 +5,5 @@ Welcome to the BiGG2020_CrackNAg wiki!
 [[import demultiplexed fastq files]]
 
 [[qiime2 to lefse]]
+
+[[Picrust2]]
